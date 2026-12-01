@@ -307,8 +307,8 @@ const bkOf=s=>s.bk||(s.bk=brand(s)[0]);
 const FP_NO=new Set(["shell","bp","asda","costco"]);
 const FP_LOW=new Set(["tesco","sainsbury"]);
 const CARDS={
- wex:{name:"WEX Esso card",st:()=>S.card,base:s=>brandOn(S.card.brands[bkOf(s)]),rate:(s,k)=>S.card.r[k]||0},
- fp:{name:"FuelPlus card",yes:"Accepts UK Fuels card",no:"Doesn’t accept UK Fuels card",st:()=>S.fp,always:true,base:s=>!FP_NO.has(bkOf(s)),
+ wex:{name:"WEX Esso card",short:"WEX Esso card",st:()=>S.card,base:s=>brandOn(S.card.brands[bkOf(s)]),rate:(s,k)=>S.card.r[k]||0},
+ fp:{name:"FuelPlus card",short:"UK Fuels card",st:()=>S.fp,always:true,base:s=>!FP_NO.has(bkOf(s)),
   rate:(s,k)=>(k==="d"||k==="p")&&FP_LOW.has(bkOf(s))?(S.fp.rr[k]||0):(S.fp.r[k]||0)}
 };
 const cardAccepts=(id,s)=>{const ov=CARDS[id].st().ov[String(s.i)];return ov!==undefined?ov:CARDS[id].base(s)};
@@ -333,7 +333,7 @@ const fpSvg=`<svg viewBox="0 0 46 31"><defs><linearGradient id="fg" x1="0" y1="0
 const mkCI=(svg,g,t)=>`<span class="ci" title="${t}">${svg.replace(`id="${g}"`,`id="${g}i"`).replace(`url(#${g})`,`url(#${g}i)`)}</span>`;
 const ICON={wex:mkCI(cardSvg,"cg","WEX Esso card price"),fp:mkCI(fpSvg,"fg","FuelPlus card price")};
 const ciFor=(s,k)=>s.dcc&&s.dcc[k]?ICON[s.dcc[k]]:"";
-const cardTxt=(id,s)=>{const c=CARDS[id],a=cardAccepts(id,s);return ICON[id]+" "+(c.yes?(a?c.yes:c.no):(a?"Accepts my ":"Doesn’t accept my ")+c.name)+" (tap to change)"};
+const cardTxt=(id,s)=>ICON[id]+" "+(cardAccepts(id,s)?"Mark as not taking ":"Mark as taking ")+CARDS[id].short;
 const cardBtn=(id,s)=>`<button class="act cardb" data-id="${esc(s.i)}" data-card="${id}">${cardTxt(id,s)}</button>`;
 const showCardBtn=(id,s)=>{const c=CARDS[id];return c.st().on&&(c.always||c.base(s)||c.st().ov[String(s.i)]!==undefined)};
 const cardBtns=s=>Object.keys(CARDS).filter(id=>showCardBtn(id,s)).map(id=>cardBtn(id,s)).join(" ");
@@ -346,7 +346,7 @@ function handleCard(b,pop){
 }
 const inpCss="font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)";
 const cardRatesHtml=()=>{const f=(k,t)=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:6px">${t}<span><input id="cr_${k}" type="number" inputmode="decimal" step="0.5" min="0" max="30" value="${S.card.r[k]}" style="width:60px;${inpCss}"> p</span></label>`;return `<div style="margin:16px 0 4px;font-weight:600">WEX Esso fuel card discounts</div><p class="small" style="margin:0 0 8px">Pence off per litre at Esso stations. They apply when “I have a WEX Esso fuel card” is ticked on the My stations tab. Change them if your card terms change.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.85rem">${f("p","Synergy Unleaded")}${f("d","Synergy Diesel")}${f("sp","Supreme+ 99 Unleaded")}${f("sd","Supreme+ Diesel")}</div>`+fpRatesHtml()};
-const fpRatesHtml=()=>{const f=(id,v,t)=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:6px">${t}<span><input id="${id}" type="number" inputmode="decimal" step="0.5" min="0" max="30" value="${v}" style="width:60px;${inpCss}"> p</span></label>`;return `<div style="margin:18px 0 4px;font-weight:600">UK Fuels FuelPlus card discounts</div><p class="small" style="margin:0 0 8px">Pence off per litre. They apply when the FuelPlus card is switched on in the My stations tab. The starting values are the blue light FuelPlus card: 5p off diesel and nothing off petrol. They apply at stations on the UK Fuels network, which by default is every station except Shell, BP, Asda and Costco. Tap any station and use its UK Fuels card button to add or remove it.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.85rem">${f("fr_d",S.fp.r.d,"Diesel")}${f("fr_p",S.fp.r.p,"Unleaded")}${f("fr_sd",S.fp.r.sd,"Super diesel")}${f("fr_sp",S.fp.r.sp,"Super unleaded")}</div><p class="small" style="margin:12px 0 8px">At Tesco and Sainsbury’s the discount is lower:</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.85rem">${f("frr_d",S.fp.rr.d,"Diesel")}${f("frr_p",S.fp.rr.p,"Unleaded")}</div>`};
+const fpRatesHtml=()=>{const f=(id,v,t)=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:6px">${t}<span><input id="${id}" type="number" inputmode="decimal" step="0.5" min="0" max="30" value="${v}" style="width:60px;${inpCss}"> p</span></label>`;return `<div style="margin:18px 0 4px;font-weight:600">UK Fuels FuelPlus card discounts</div><p class="small" style="margin:0 0 8px">Pence off per litre. They apply when the FuelPlus card is switched on in the My stations tab. The starting values are the blue light FuelPlus card: 5p off diesel and nothing off petrol. They apply at stations on the UK Fuels network, which by default is every station except Shell, BP, Asda and Costco. Tap any station and use its “Mark as taking / not taking UK Fuels card” button to add or remove it.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.85rem">${f("fr_d",S.fp.r.d,"Diesel")}${f("fr_p",S.fp.r.p,"Unleaded")}${f("fr_sd",S.fp.r.sd,"Super diesel")}${f("fr_sp",S.fp.r.sp,"Super unleaded")}</div><p class="small" style="margin:12px 0 8px">At Tesco and Sainsbury’s the discount is lower:</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.85rem">${f("frr_d",S.fp.rr.d,"Diesel")}${f("frr_p",S.fp.rr.p,"Unleaded")}</div>`};
 fetch("data/stations.json?"+Date.now()).then(r=>r.json()).then(init).catch(()=>{$("stamp").textContent="Couldn’t load price data.";noData("Couldn’t load price data. Check your connection and reload.")});
 function noData(msg){$("favrows").innerHTML=`<div class="empty">${esc(msg)}</div>`}
 function init(d){
