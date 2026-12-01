@@ -97,7 +97,7 @@ On the **My stations** tab, switch on *UK Fuels FuelPlus card*. The starting dis
 | Most stations | 5p off per litre | none |
 | Tesco and Sainsbury's | 0.5p off per litre | none |
 
-- **Which stations take it:** by default every station on the UK Fuels network, which here means every station except Shell, BP, Asda and Costco. In practice it depends on the company that runs each forecourt (for example MFG), so a few may differ. Tap any station and press *Accepts UK Fuels card* / *Doesn't accept UK Fuels card* to add or remove it. This is saved on your device.
+- **Which stations take it:** by default every station on the UK Fuels network, which here means every station except Shell, BP, Asda and Costco. In practice it depends on the company that runs each forecourt (for example MFG), so a few may differ. Tap any station and press *Mark as taking UK Fuels card* (or *Mark as not taking UK Fuels card*) to add or remove it. This is saved on your device.
 - **Your own terms:** change the amounts in Settings, under *UK Fuels FuelPlus card discounts*.
 - **Both cards on:** at stations that accept both cards, the app uses whichever discount is bigger for each fuel.
 
