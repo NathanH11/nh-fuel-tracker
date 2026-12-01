@@ -12,7 +12,7 @@ A personal fuel price website and phone app for Wokingham, Winnersh, Earley, San
 | **Nearby** | Every station within a radius of your location (15 miles by default), cheapest first, with distance. |
 | **UK map** | Every UK forecourt on a zoomable OpenStreetMap. Dots are green, amber or red (cheap, average, expensive). Your stations show as price boxes, with a gold outline on the cheapest of yours. A blue dot shows where you are. |
 | **Best value** | Ranks stations by the *real* cost: filling up plus the fuel burned driving there (uses your mpg). **Around me** ranks stations near you; **On a journey** finds the best value along a route you type in, with a map. |
-| **Fuel card** | On the My stations tab, tick *I have a WEX Esso fuel card*. Esso stations then show the card price for each fuel everywhere (lists, map colours, Best value), marked 💳. Tap an Esso station to mark it as not accepting the card. |
+| **Fuel cards** | On the My stations tab, switch on *WEX Esso fuel card* and/or *UK Fuels FuelPlus card*. Stations that accept a card you have then show the card price everywhere (lists, map colours, Best value), marked with a small blue (WEX) or lime green (FuelPlus) card. If both cards work at a station, the bigger discount is used. Tap a station to mark it as accepting or not accepting a card. |
 | **Star button** | Tap any station (map, Nearby or its detail panel) and press ☆ to add it to My stations, or ★ to remove it. |
 | **Settings (⚙️)** | Pick which fuel shows first (diesel, petrol E10, super unleaded, super diesel), the Nearby radius, and your car name, tank size and mpg for fill-up and drive costs. |
 | **Install as an app** | In Chrome (Android) choose Install app; on iPhone use Safari, Share, Add to Home Screen. |
@@ -87,6 +87,21 @@ The WEX Esso fuel card takes a set amount off each litre at Esso stations, and t
 - The four rates sit in ⚙️ Settings (under *WEX Esso fuel card discounts*), so you can change them if your card terms change. The tick box itself stays on the My stations tab.
 - Some Esso-branded sites (for example those inside other retailers) may not accept the card. Tap a station, then the 💳 button, to mark it as not accepting it (and tap again to put it back).
 - Everything is saved on the device, so each person sets up their own card.
+
+## Fuel card discount (UK Fuels FuelPlus)
+
+On the **My stations** tab, switch on *UK Fuels FuelPlus card*. The card works across the UK Fuels network, which includes most independent and branded forecourts plus Tesco, Morrisons and Sainsbury's. The starting discounts come from UK Fuels' published card terms:
+
+| Where | Diesel | Unleaded |
+|---|---|---|
+| Most UK Fuels network stations | 4p off per litre | 2.5p off per litre |
+| Tesco, Morrisons, Sainsbury's | 1p off | 1p off |
+| Esso | 4p off | 1p off |
+
+- **Super fuels** have no published discount, so super unleaded and super diesel start at 0p.
+- **Not included by default:** Shell, BP, Asda and Costco, which aren't on the core UK Fuels network. If a station near you does take the card, tap it and use the lime card button to mark it as accepting it. That also works the other way round, for a station that doesn't take it.
+- **Your own terms:** FuelPlus is sold as a weekly wholesale-related price, so your real saving can differ from these figures. Change all six amounts in Settings, under *UK Fuels FuelPlus card discounts*.
+- **Both cards on:** at stations that accept both cards, the app uses whichever discount is bigger for each fuel.
 
 ## Where things are stored (privacy)
 
