@@ -90,17 +90,15 @@ The WEX Esso fuel card takes a set amount off each litre at Esso stations, and t
 
 ## Fuel card discount (UK Fuels FuelPlus)
 
-On the **My stations** tab, switch on *UK Fuels FuelPlus card*. The card works across the UK Fuels network, which includes most independent and branded forecourts plus Tesco, Morrisons and Sainsbury's. The starting discounts come from UK Fuels' published card terms:
+On the **My stations** tab, switch on *UK Fuels FuelPlus card*. The starting discounts are those of the blue light FuelPlus card (no longer offered to new members):
 
-| Where | Diesel | Unleaded |
+| Where | Diesel | Petrol |
 |---|---|---|
-| Most UK Fuels network stations | 4p off per litre | 2.5p off per litre |
-| Tesco, Morrisons, Sainsbury's | 1p off | 1p off |
-| Esso | 4p off | 1p off |
+| Most stations | 5p off per litre | none |
+| Tesco and Sainsbury's | 0.5p off per litre | none |
 
-- **Super fuels** have no published discount, so super unleaded and super diesel start at 0p.
-- **Not included by default:** Shell, BP, Asda and Costco, which aren't on the core UK Fuels network. If a station near you does take the card, tap it and use the lime card button to mark it as accepting it. That also works the other way round, for a station that doesn't take it.
-- **Your own terms:** FuelPlus is sold as a weekly wholesale-related price, so your real saving can differ from these figures. Change all six amounts in Settings, under *UK Fuels FuelPlus card discounts*.
+- **Which stations take it:** by default every station on the UK Fuels network, which here means every station except Shell, BP, Asda and Costco. In practice it depends on the company that runs each forecourt (for example MFG), so a few may differ. Tap any station and press *Accepts UK Fuels card* / *Doesn't accept UK Fuels card* to add or remove it. This is saved on your device.
+- **Your own terms:** change the amounts in Settings, under *UK Fuels FuelPlus card discounts*.
 - **Both cards on:** at stations that accept both cards, the app uses whichever discount is bigger for each fuel.
 
 ## Where things are stored (privacy)
